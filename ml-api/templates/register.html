@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - TrueWorth</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="popup-overlay" id="flashPopup">
+              <div class="popup-box">
+                  <div class="popup-icon {{ category }}">
+                      {% if category == 'danger' %}
+                        <i class="fas fa-times-circle"></i>
+                      {% else %}
+                        <i class="fas fa-check-circle"></i>
+                      {% endif %}
+                  </div>
+                  <p class="popup-message">{{ message }}</p>
+                  <button class="popup-btn" onclick="closePopup()">OK, Got it</button>
+              </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-chart-pie"></i> True<span class="highlight">Worth</span>
+        </div>
+        <div class="nav-links">
+            <a href="/login" class="nav-item">Login</a>
+        </div>
+    </nav>
+
+    <div class="background">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="container auth-container animate__animated animate__fadeIn">
+            <div class="card card-body">
+                
+                <div class="auth-header">
+                    <h2>Create Account</h2>
+                    <p class="subtitle">Join us to predict your future salary</p>
+                </div>
+
+                <form method="POST">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <div class="input-container">
+                            <span class="input-icon">👤</span>
+                            <input type="text" name="name" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label>Email Address</label>
+                        <div class="input-container">
+                            <span class="input-icon">✉️</span>
+                            <input type="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label>Password</label>
+                        <div class="input-container">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" name="password" placeholder="Create a strong password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" style="margin-top: 30px;">
+                        <span>Create Account</span>
+                        <i class="fas fa-user-plus arrow"></i>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="/login">Login here</a></p>
+                    <p style="margin-top:10px;"><a href="/">Back to Home</a></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function closePopup() { document.getElementById('flashPopup').style.display = 'none'; }
+    </script>
+
+</body>
+</html>

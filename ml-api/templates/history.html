@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-chart-pie"></i>True<span class="highlight">Worth</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-item">New Prediction</a>
+            <a href="/logout" class="nav-btn logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="background">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="container history-container animate__animated animate__fadeInUp">
+            <div class="card card-body">
+                
+                <div class="card-header" style="border-radius: 12px; margin-bottom: 20px;">
+                    <h2><i class="fas fa-history"></i> Your Prediction History</h2>
+                </div>
+
+                <div class="table-wrapper">
+                    {% if history|length > 0 %}
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Input Details</th>
+                                <th>Predicted Salary</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in history %}
+                            <tr>
+                                <td>{{ item.time }}</td>
+                                <td>
+                                    {% for k, v in item.input_data.items() %}
+                                        <div style="font-size: 0.9em; margin-bottom: 2px;">
+                                            <span style="font-weight: 600; color: #555;">{{ k }}:</span> {{ v }}
+                                        </div>
+                                    {% endfor %}
+                                </td>
+                                <td>
+                                    <span class="salary-badge">₹{{ item.predicted_salary }}</span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                        <div style="text-align: center; padding: 40px; color: #666;">
+                            <i class="fas fa-folder-open" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                            <p>No history found yet. Go make some predictions!</p>
+                            <a href="/" class="submit-btn" style="max-width: 200px; margin: 20px auto;">Predict Now</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
